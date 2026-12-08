@@ -1,28 +1,27 @@
 {
-  "name": "Server Room Monitor - PHP and MariaDB",
+  "name": "XAMPP Original - Linux 8.3.37",
   "build": {
-    "dockerfile": "Dockerfile",
-    "context": "."
+    "dockerfile": "xampp/Dockerfile",
+    "context": "xampp"
   },
+  "remoteUser": "vscode",
   "forwardPorts": [
     80
   ],
   "portsAttributes": {
     "80": {
-      "label": "Server Room Monitor",
+      "label": "XAMPP Apache",
       "onAutoForward": "notify"
     }
   },
-  "postStartCommand": "sudo bash .devcontainer/start.sh",
-  "remoteUser": "vscode",
+  "postStartCommand": "sudo bash .devcontainer/xampp/start.sh",
   "customizations": {
     "vscode": {
       "extensions": [
         "bmewburn.vscode-intelephense-client"
       ],
       "settings": {
-        "files.encoding": "utf8",
-        "editor.tabSize": 4
+        "files.encoding": "utf8"
       }
     }
   }
