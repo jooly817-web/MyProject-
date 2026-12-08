@@ -1,26 +1,7 @@
-إعداد بيئة التطوير السحابية
-===========================
+إعداد بيئة التشغيل السحابية
 
-تستخدم هذه النسخة GitHub Codespaces لتوفير VS Code Web داخل المتصفح، مع PHP 8.3 وApache وMariaDB 11.4.
+تستخدم النسخة VS Code Web عبر GitHub Codespaces مع Apache وPHP وMariaDB داخل حاوية واحدة مبنية على Ubuntu 24.04. مسار المشروع هو المسار الافتراضي الذي يختاره Codespaces داخل /workspaces.
 
-التشغيل
--------
-- أنشئ Codespace من الفرع main.
-- يعتمد Codespace على `.devcontainer/devcontainer.json` و`docker-compose.yml`.
-- خدمة app مبنية على php:8.3-apache، وتشغّل امتدادات mysqli وPDO MySQL وmbstring.
-- خدمة db تشغّل MariaDB وتوفر قاعدة server_room_monitor.
-- يستخدم التطبيق DB_HOST=db للاتصال بخدمة قاعدة البيانات.
-- بعد بدء الحاوية، ينفذ postStartCommand الملف `.devcontainer/start.sh` لبدء Apache والتحقق من قاعدة البيانات وتجهيز الجداول.
-- المنفذ 80 مهيأ للفتح في المتصفح من تبويب Ports.
+ينفذ postStartCommand الأمر sudo bash .devcontainer/start.sh لبدء MariaDB وApache وتجهيز قاعدة البيانات تلقائياً. افتح المنفذ 80 من Ports. ملف docker-compose.yml القديم لا يستخدمه الإعداد الجديد.
 
-قاعدة البيانات
---------------
-اسم القاعدة: server_room_monitor
-مستخدم التطوير: root
-كلمة مرور التطوير داخل الحاوية: mariadb
-
-هذه إعدادات تطوير تجريبية فقط وليست مناسبة لاستضافة إنتاجية أو بيانات حساسة. لا تستخدمي مفتاح SENSOR_API_KEY الافتراضي لربط أجهزة حقيقية.
-
-تنبيه
------
-Codespaces بيئة سحابية بديلة وليست تثبيتاً لبرنامج XAMPP على الآيباد. عند اشتراط XAMPP الأصلي يجب استخدام لابتوب أو أخذ موافقة الدكتورة على البديل.
+البيئة تعليمية وليست XAMPP الأصلي. لا تعرض المنفذ للعموم أو تستخدم بيانات حساسة مع الحساب التجريبي.
