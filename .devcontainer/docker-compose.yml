@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/var/www/html:cached
+    command: sleep infinity
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: server_room_monitor
+      DB_USER: root
+      DB_PASS: mariadb
+      SENSOR_API_KEY: codespaces-demo-change-before-real-hardware
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    environment:
+      MARIADB_ROOT_PASSWORD: mariadb
+      MARIADB_ROOT_HOST: "%"
+      MARIADB_DATABASE: server_room_monitor
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  mariadb-data:
