@@ -40,7 +40,7 @@
 - install.php: تجهيز قاعدة البيانات والحساب التجريبي.
 - assets/style.css: تنسيق الواجهات.
 - assets/app.js: التفاعل والرسوم البيانية.
-- assets/server-room-bg.webp: صورة خلفية غرفة الخوادم.
+- assets/background-01.b64 إلى assets/background-04.b64: أجزاء صورة خلفية غرفة الخوادم المشفرة، ويجمعها login.php تلقائياً.
 - .devcontainer/: إعداد Apache وPHP وMariaDB لـ Codespaces.
 
 حدود المشروع
