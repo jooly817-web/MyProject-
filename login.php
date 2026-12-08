@@ -1,7 +1,12 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/db.php';
-$loginBackgroundBase64 = trim((string)@file_get_contents(__DIR__ . '/assets/server-room-bg.webp.b64'));
+$loginBackgroundBase64 = '';
+$backgroundParts = glob(__DIR__ . '/assets/background-*.b64') ?: [];
+sort($backgroundParts, SORT_STRING);
+foreach ($backgroundParts as $backgroundPart) {
+    $loginBackgroundBase64 .= trim((string)@file_get_contents($backgroundPart));
+}
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 
 if (!empty($_SESSION['user_id'])) {
