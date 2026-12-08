@@ -1,37 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /var/www/html
-
-# Start Apache in the cloud development container.
-if ! pgrep -x apache2 >/dev/null 2>&1; then
-  apache2ctl start
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PROJECT_DIR"
+service mariadb start
+mariadb --protocol=socket -uroot <<'SQL'
+CREATE DATABASE IF NOT EXISTS server_room_monitor CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'monitor_dev'@'127.0.0.1' IDENTIFIED BY 'monitor-local-demo';
+CREATE USER IF NOT EXISTS 'monitor_dev'@'localhost' IDENTIFIED BY 'monitor-local-demo';
+GRANT ALL PRIVILEGES ON server_room_monitor.* TO 'monitor_dev'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON server_room_monitor.* TO 'monitor_dev'@'localhost';
+SQL
+cat > /etc/apache2/sites-available/000-default.conf <<EOF
+<VirtualHost *:80>
+    DocumentRoot "${PROJECT_DIR}"
+    <Directory "${PROJECT_DIR}">
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+    SetEnv DB_HOST 127.0.0.1
+    SetEnv DB_NAME server_room_monitor
+    SetEnv DB_USER monitor_dev
+    SetEnv DB_PASS monitor-local-demo
+</VirtualHost>
+EOF
+apache2ctl configtest
+service apache2 restart
+curl --retry 5 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1/install.php -o /tmp/server-room-install.html
+if ! grep -q 'تم تجهيز قاعدة البيانات بنجاح' /tmp/server-room-install.html; then
+    cat /tmp/server-room-install.html
+    exit 1
 fi
-
-# Wait for the MariaDB service to become available.
-ready=0
-for _ in $(seq 1 60); do
-  if mysqladmin ping -hdb -uroot -pmariadb --silent >/dev/null 2>&1; then
-    ready=1
-    break
-  fi
-  sleep 2
-done
-
-if [ "$ready" -ne 1 ]; then
-  echo "تعذر الاتصال بقاعدة البيانات MariaDB. راجعي سجل خدمة db في Codespaces."
-  exit 1
-fi
-
-# Install the database schema and demo account on first start (safe to rerun).
-if ! curl -fsS http://127.0.0.1/install.php -o /tmp/server-room-install.html; then
-  echo "تعذر فتح صفحة تثبيت قاعدة البيانات. راجعي سجل Apache."
-  exit 1
-fi
-
-if grep -q 'تم تجهيز قاعدة البيانات بنجاح' /tmp/server-room-install.html; then
-  echo "تم تشغيل Apache وتجهيز قاعدة بيانات نظام مراقبة غرفة الخوادم."
-else
-  echo "لم يكتمل تثبيت قاعدة البيانات. نتيجة صفحة التثبيت:"
-  cat /tmp/server-room-install.html
-  exit 1
-fi
+echo 'تم تجهيز الموقع وقاعدة البيانات. افتح المنفذ 80 من Ports.'
