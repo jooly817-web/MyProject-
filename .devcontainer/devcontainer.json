@@ -1,25 +1,24 @@
 {
-  "name": "نظام مراقبة غرفة الخوادم - PHP و MariaDB",
-  "dockerComposeFile": "docker-compose.yml",
-  "service": "app",
-  "workspaceFolder": "/var/www/html",
+  "name": "Server Room Monitor - PHP and MariaDB",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
   "forwardPorts": [
     80
   ],
   "portsAttributes": {
     "80": {
-      "label": "موقع نظام مراقبة غرفة الخوادم",
-      "onAutoForward": "openBrowser"
+      "label": "Server Room Monitor",
+      "onAutoForward": "notify"
     }
   },
-  "postStartCommand": "bash .devcontainer/start.sh",
-  "remoteUser": "root",
+  "postStartCommand": "sudo bash .devcontainer/start.sh",
+  "remoteUser": "vscode",
   "customizations": {
     "vscode": {
       "extensions": [
-        "bmewburn.vscode-intelephense-client",
-        "mtxr.sqltools",
-        "mtxr.sqltools-driver-mysql"
+        "bmewburn.vscode-intelephense-client"
       ],
       "settings": {
         "files.encoding": "utf8",
