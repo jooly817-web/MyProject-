@@ -3,15 +3,13 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/var/www/html",
-  "forwardPorts": [80, 3306],
+  "forwardPorts": [
+    80
+  ],
   "portsAttributes": {
     "80": {
       "label": "موقع نظام مراقبة غرفة الخوادم",
       "onAutoForward": "openBrowser"
-    },
-    "3306": {
-      "label": "قاعدة بيانات MariaDB",
-      "onAutoForward": "silent"
     }
   },
   "postStartCommand": "bash .devcontainer/start.sh",
