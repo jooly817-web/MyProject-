@@ -17,9 +17,9 @@
 ## التشغيل من الآيباد عبر GitHub Codespaces
 1. من صفحة المستودع اضغط Code ثم Codespaces ثم Create codespace on main.
 2. وافق على بناء الحاوية إذا طُلب ذلك وانتظر اكتمال الإعداد.
-3. يتم تشغيل Apache وMariaDB تلقائياً من إعدادات `.devcontainer`.
+3. يتم تشغيل Apache وMariaDB داخل حاوية تطوير واحدة من إعدادات `.devcontainer`.
 4. من تبويب Ports افتح المنفذ 80 عبر Open in Browser.
-5. إذا لم تظهر الخدمة، افتح Terminal وشغّل `bash .devcontainer/start.sh`.
+5. إذا لم تظهر الخدمة، افتح Terminal وشغّل `sudo bash .devcontainer/start.sh`.
 
 > Codespaces بديل سحابي يؤدي وظائف VS Code وApache وPHP وMariaDB. ليس برنامج XAMPP الأصلي المثبت على الآيباد. إذا كانت الدكتورة تشترط XAMPP بالاسم، يلزم أخذ موافقتها على البديل السحابي أو استخدام لابتوب.
 
