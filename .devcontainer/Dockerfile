@@ -1,10 +1,4 @@
-FROM php:8.3-apache
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends mariadb-client curl libonig-dev \
-    && docker-php-ext-install mysqli pdo_mysql mbstring \
-    && a2enmod rewrite \
-    && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /var/www/html
+FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+USER root
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-cli curl && a2enmod rewrite env && rm -rf /var/lib/apt/lists/*
 EXPOSE 80
