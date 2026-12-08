@@ -1,0 +1,28 @@
+{
+  "name": "XAMPP Original - Linux 8.3.37",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [
+    80
+  ],
+  "portsAttributes": {
+    "80": {
+      "label": "XAMPP Apache",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "sudo bash .devcontainer/xampp/start.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client"
+      ],
+      "settings": {
+        "files.encoding": "utf8"
+      }
+    }
+  }
+}
