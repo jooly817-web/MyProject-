@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config\.php|db\.php|database\.sql|README_AR\.txt)$">
+    Require all denied
+</FilesMatch>
